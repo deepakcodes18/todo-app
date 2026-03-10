@@ -1,0 +1,210 @@
+    /* ===== GLOBAL RESET ===== */
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    }
+
+    /* ===== ANIMATED BACKGROUND ===== */
+body {
+    min-height: 100vh;
+    background: #0f172a;
+    background-image:
+        radial-gradient(at 20% 20%, rgba(99,102,241,0.25), transparent 40%),
+        radial-gradient(at 80% 80%, rgba(236,72,153,0.18), transparent 40%);
+
+    font-family: "Poppins", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+    @keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+    }
+
+    /* ===== MAIN CONTAINER ===== */
+    .todo-container {
+    width: 420px;
+    padding: 28px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(14px);
+    box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.35),
+        inset 0 0 0 rgba(255,255,255,0.3);
+    color: #fff;
+    animation: fadeIn 0.8s ease;
+    }
+
+    @keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    }
+
+    /* ===== TITLE ===== */
+    .todo-container h1 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    text-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    /* ===== INPUT ===== */
+    .todo-input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 14px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    margin-bottom: 14px;
+
+    background: rgba(255, 255, 255, 0.9);
+    color: #222;                /* 👈 TEXT COLOR FIX */
+
+    transition: all 0.3s ease;
+}
+
+.todo-input::placeholder {
+  color: #666;                /* 👈 placeholder visible */
+}
+
+    .todo-input:focus {
+    transform: scale(1.02);
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.35);
+    }
+
+    /* ===== ADD BUTTON ===== */
+    .add-btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 14px;
+    border: none;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    background: linear-gradient(135deg, #00f2fe, #4facfe);
+    color: #000;
+    transition: all 0.25s ease;
+    }
+
+    .add-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    .add-btn:active {
+    transform: scale(0.97);
+    }
+
+    /* ===== LIST ===== */
+    .todo-list {
+    list-style: none;
+    margin-top: 22px;
+    max-height: 260px;
+    overflow-y: auto;
+    padding-right: 6px;
+    }
+
+    /* Scrollbar */
+    .todo-list::-webkit-scrollbar {
+    width: 6px;
+    }
+    .todo-list::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.4);
+    border-radius: 10px;
+    }
+
+    /* ===== TODO ITEM ===== */
+    .todo-item {
+    background: rgba(255,255,255,0.18);
+    padding: 12px 14px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    animation: taskEnter 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    }
+
+    /* ===== TASK TEXT ===== */
+    .todo-item span {
+    flex: 1;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    }
+
+    /* Done effect */
+    .todo-item span.done {
+    text-decoration: line-through;
+    opacity: 0.6;
+    }
+
+    /* ===== BUTTONS ===== */
+    .todo-item button {
+    border: none;
+    padding: 6px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 12px;
+    margin-left: 6px;
+    transition: all 0.25s ease;
+    }
+
+    /* Delete */
+    .delete-btn {
+    background: linear-gradient(135deg, #ff4d4d, #ff1a1a);
+    color: #fff;
+    }
+
+    .delete-btn:hover {
+    transform: scale(1.1) rotate(-3deg);
+    }
+
+    /* Done */
+    .done-btn {
+    background: linear-gradient(135deg, #00e676, #1de9b6);
+    color: #000;
+    }
+
+    .done-btn:hover {
+    transform: scale(1.1);
+    }
+
+    /* ===== MARK ALL ===== */
+    .mark-all {
+    width: 100%;
+    margin-top: 16px;
+    padding: 12px;
+    border-radius: 14px;
+    border: none;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    background: linear-gradient(135deg, #ffd54f, #ffb300);
+    transition: all 0.25s ease;
+    }
+
+    .mark-all:hover {
+    transform: translateY(-2px);
+    }
